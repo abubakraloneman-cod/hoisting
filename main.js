@@ -56,12 +56,12 @@ bot.on("new_chat_members", async (msg) => {
                 await bot.sendMessage(chatId, "⚠️ Iltimos, botni admin qiling!");
             }
 
-        } else {
-            // Oddiy foydalanuvchi qo‘shilsa
-            await bot.sendMessage(
-                chatId,
-                `Xush kelibsiz ${user.first_name} 🎉`
-            );
+        // } else {
+        //     // Oddiy foydalanuvchi qo‘shilsa
+        //     await bot.sendMessage(
+        //         chatId,
+        //         `Xush kelibsiz ${user.first_name} 🎉`
+        //     );
         }
 
         // Servis xabarni o‘chirish
@@ -94,6 +94,14 @@ bot.on("message", async (msg) => {
 });
 // Yangi a'zo qo'shilganda servis xabarini o'chirish
 bot.on('new_chat_members', async (msg) => {
+    try {
+        await bot.deleteMessage(msg.chat.id, msg.message_id);
+    } catch (e) {
+        console.error("Xatolik: Xabarni o'chirib bo'lmadi (Admin emas yoki Supergroup emas)");
+    }
+});
+
+bot.on('members_addednew_chat_members', async (msg) => {
     try {
         await bot.deleteMessage(msg.chat.id, msg.message_id);
     } catch (e) {
